@@ -1,0 +1,49 @@
+Django Web Framework Guide
+
+What is Django
+
+Django is a high-level Python web framework that encourages rapid development and clean, pragmatic design. Built by experienced developers, Django takes care of much of the hassle of web development, allowing you to focus on writing your application without needing to reinvent the wheel. It is free and open source, with a thriving and active community.
+
+The framework follows the principle of "don't repeat yourself" and emphasizes reusability and pluggability of components. Django includes built-in features for common web development tasks such as user authentication, content administration, site maps, RSS feeds, and many more. This batteries-included approach means you can build complete web applications quickly.
+
+Django was designed to help developers take applications from concept to completion as quickly as possible. It takes security seriously and helps developers avoid many common security mistakes. The framework handles user authentication, prevents SQL injection, cross-site scripting, and cross-site request forgery attacks automatically when used correctly.
+
+MTV Architecture
+
+Django follows the Model-Template-View architectural pattern, which is similar to the more commonly known Model-View-Controller pattern. In Django's MTV pattern, the Model represents the data structure and database schema, the Template handles the presentation layer, and the View contains the business logic that processes requests and returns responses.
+
+The separation of concerns in MTV architecture makes Django applications more maintainable and scalable. Each component has a specific responsibility, making it easier to modify one part without affecting others. This modularity also makes it easier for teams to work on different parts of an application simultaneously.
+
+Unlike traditional MVC frameworks where the controller handles business logic, Django's View serves this purpose. The URL configuration acts as the controller, mapping URLs to specific view functions or classes. The Template system handles what would be the View in MVC, generating the HTML that users see. This architecture might seem different at first, but it provides a clean separation that Django developers find intuitive.
+
+Models and Object-Relational Mapping
+
+Django's ORM provides a powerful abstraction layer for interacting with databases without writing SQL directly. Models are Python classes that define the structure of your database tables. Each model class represents a database table, and each attribute of the class represents a database field. Django handles the translation between Python code and database operations automatically.
+
+You define models by creating classes that inherit from django.db.models.Model. Each field type, such as CharField, IntegerField, or DateTimeField, corresponds to a specific database column type. Django provides many built-in field types and also allows you to create custom fields. Field options like max_length, null, blank, and default help define constraints and behavior.
+
+Relationships between models are defined using fields like ForeignKey for many-to-one relationships, ManyToManyField for many-to-many relationships, and OneToOneField for one-to-one relationships. These relationships allow you to model complex data structures and maintain referential integrity in your database. Django's ORM makes it easy to query related data using intuitive syntax.
+
+Migrations are Django's way of propagating changes you make to your models into your database schema. When you modify a model, you create and apply migrations to update the database structure. Django tracks which migrations have been applied and ensures your database schema stays synchronized with your model definitions. This system makes database schema changes manageable and reversible.
+
+QuerySets provide a powerful API for retrieving data from the database. You can filter, order, and manipulate data using Python methods that Django translates into efficient SQL queries. Lazy evaluation means queries are only executed when needed, and Django optimizes queries automatically. Methods like filter, exclude, order_by, and aggregate make database operations intuitive and Pythonic.
+
+Views and URL Routing
+
+Views in Django are Python functions or classes that receive web requests and return web responses. A view function takes an HttpRequest object as its first parameter and returns an HttpResponse object. Views contain the business logic of your application, processing user input, interacting with models, and preparing data for templates.
+
+Function-based views are simple Python functions that handle requests. They are straightforward and work well for simple logic. Class-based views provide more structure and reusability for complex scenarios. Django includes generic class-based views for common patterns like displaying lists, showing detail pages, and handling forms. These generic views reduce boilerplate code significantly.
+
+URL routing in Django maps URL patterns to view functions or classes. The URL configuration, typically in a file called urls.py, uses regular expressions or simplified path syntax to match incoming URLs. URL patterns can capture parts of the URL as parameters and pass them to views. This system provides clean, readable URLs that are good for both users and search engines.
+
+Django's URL dispatcher works by checking each pattern in order until it finds a match. You can organize URLs hierarchically by including URL configurations from different apps. This modular approach allows you to build reusable applications with self-contained URL patterns. Named URL patterns let you refer to URLs by name rather than hardcoding paths, making your code more maintainable.
+
+Template System
+
+Django's template system separates the design of your application from the Python code. Templates are text files that generate HTML dynamically by combining static content with data from your views. The template language uses simple tags and filters to display variables, iterate over lists, and perform conditional logic.
+
+Template variables are enclosed in double curly braces and are replaced with values from the context dictionary passed by the view. Template tags, enclosed in curly braces and percent signs, provide programming logic like loops and conditionals. Filters modify variables for display, handling tasks like formatting dates, truncating text, or converting to uppercase.
+
+Template inheritance allows you to build a base template with common elements and extend it in child templates. This reduces code duplication and makes site-wide changes easier. You define blocks in the base template that child templates can override. Most Django projects have a base template with the site header, footer, and navigation, which all other templates extend.
+
+Django's template system includes automatic HTML escaping to prevent cross-site scripting attacks. Variables are escaped by default unless explicitly marked as safe. The template loader looks for templates in configured directories, typically within each app's templates folder. This organization keeps templates close to the code that uses them and supports reusable applications.
